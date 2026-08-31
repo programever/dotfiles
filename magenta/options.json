@@ -1,0 +1,12 @@
+{
+  "sandbox": {
+    "requireApprovalPatterns": [
+      "git\\s+reset\\s+--hard",
+      "git\\s+clean\\s+-[a-zA-Z]*f",
+      "rm\\s+-[a-zA-Z]*r[a-zA-Z]*f",
+      "npm\\s+publish",
+      "\\bcurl\\b",
+      "\\bssh\\b"
+    ]
+  }
+}

@@ -98,21 +98,8 @@ vim.keymap.set(
 --- The plugins ----
 --------------------
 require("lazy").setup({
-	dev = {
-		path = "~/Workspace/nvim",
-	},
 	spec = {
 		-- AI Plugin
-
-		-- {
-		-- 	"haniker-dev/airon.nvim",
-		-- 	dev = true,
-		-- 	lazy = false,
-		-- 	config = function()
-		-- 		require("airon").setup({})
-		-- 		vim.keymap.set("n", "<Leader>r", "<cmd>lua require('lazy.core.loader').reload('airon.nvim')<CR>")
-		-- 	end,
-		-- },
 
 		-- Predictive AI Completion Plugin: https://github.com/monkoose/neocodeium
 		-- Run `:NeoCodeium auth` to authenticate
@@ -171,38 +158,40 @@ require("lazy").setup({
 		-- https://github.com/dlants/magenta.nvim/blob/main/lua/magenta/options.lua
 		-- Forked to https://github.com/haniker-dev/magenta.nvim
 		-- Keymaps: https://github.com/dlants/magenta.nvim/tree/main?tab=readme-ov-file#keymaps
+		-- <leader>mP picks the profile. Same model in both, only the effort differs.
+		-- Sandbox rules live in ~/.magenta/options.json (see :help magenta-permissions).
 		{
 			"dlants/magenta.nvim",
 			dev = false,
 			lazy = false, -- you could also bind to <leader>mt
-			build = "npm install --frozen-lockfile",
+			build = "npm run build",
 			config = function()
 				require("magenta").setup({
 					profiles = {
-						-- {
-						-- 	name = "gpt-4.1-mini",
-						-- 	provider = "openai",
-						-- 	model = "gpt-4.1-mini",
-						-- 	apiKeyEnvVar = "OPENAI_API_KEY",
-						-- },
 						{
-							name = "slow-model",
+							name = "slow",
 							provider = "anthropic",
-							model = "claude-sonnet-4-6",
+							model = "claude-opus-5",
+							fastModel = "claude-haiku-4-5",
+							thinkingModel = "claude-opus-5",
 							apiKeyEnvVar = "ANTHROPIC_API_KEY",
 							thinking = {
 								enabled = true,
-								budgetTokens = 8192,
+								displayThinking = true,
+								effort = "high",
 							},
 						},
 						{
-							name = "fast-model",
+							name = "fast",
 							provider = "anthropic",
-							model = "claude-haiku-3-5",
+							model = "claude-opus-5",
+							fastModel = "claude-haiku-4-5",
+							thinkingModel = "claude-opus-5",
 							apiKeyEnvVar = "ANTHROPIC_API_KEY",
 							thinking = {
-								enabled = false,
-								budgetTokens = 8192,
+								enabled = true,
+								displayThinking = false,
+								effort = "low",
 							},
 						},
 					},
@@ -214,25 +203,14 @@ require("lazy").setup({
 							["<CR>"] = ":Magenta send<CR>",
 						},
 					},
-					inlineKeymaps = {
-						normal = {
-							["<CR>"] = function(target_bufnr)
-								vim.cmd("Magenta submit-inline-edit " .. target_bufnr)
-							end,
-						},
-					},
+					-- Replaces the plugin defaults, so the claude.md entries are repeated here.
+					-- Globs are matched case-insensitively, so lowercase is enough.
 					autoContext = {
-						"README.md",
+						"~/.claude/context.md",
+						"claude.md",
+						"readme.md",
 						".ai/*.md",
-					},
-					commandAllowlist = {
-						"^ls( [^;&|()<>]*)?$",
-						"^pwd$",
-						"^echo( [^;&|()<>]*)?$",
-						"^git (status|log|diff|show|add|commit|push|reset|restore|branch|checkout|switch|fetch|pull|merge|rebase|tag|stash)( [^;&|()<>]*)?$",
-						"^ls [^;&()<>]* | grep [^;&|()<>]*$",
-						"^echo [^;&|()<>]* > [a-zA-Z0-9_\\-.]+$",
-						"^grep( -[A-Za-z]*)? [^;&|()<>]*$",
+						".magenta/*.md",
 					},
 				})
 			end,
@@ -246,8 +224,7 @@ require("lazy").setup({
 			ft = { "markdown" },
 			opts = {
 				anti_conceal = {
-					-- Disabled for Airon chat buffer
-					enabled = false,
+					enabled = true,
 				},
 			},
 		},
@@ -966,5 +943,3 @@ require("lazy").setup({
 		},
 	},
 })
-
-require("alpha")
