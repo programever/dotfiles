@@ -1,0 +1,8 @@
+name: glow-mind
+root: ~/Workspace/glow-mind
+pre_window: nvm use
+
+windows:
+  - editor: nvim
+  - bash: git fetch --all && git status
+  - server: print -S "npm run start"

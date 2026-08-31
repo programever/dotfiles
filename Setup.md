@@ -1,3 +1,19 @@
+# 0. Backup (run on the OLD machine, before migrating)
+Copy secrets into ~/Dropbox/Documents/Migrating and wait until Dropbox has synced:
+
+cp -R ~/.ssh/ ~/Dropbox/Documents/Migrating/ssh
+rm -rf ~/Dropbox/Documents/Migrating/ssh/agent   # runtime folder, not a secret
+cp -R ~/.aws/ ~/Dropbox/Documents/Migrating/aws
+cp -R ~/.gnupg/ ~/Dropbox/Documents/Migrating/gnupg
+cp ~/.zsh_secrets ~/Dropbox/Documents/Migrating/zsh_secrets
+cp ~/.npmrc ~/Dropbox/Documents/Migrating/npmrc
+
+Also:
+- FileZilla: File → Export → Site Manager entries → save as ~/Dropbox/Documents/Migrating/FileZilla.xml
+- Rectangle: Settings → Export config → save as ~/Dropbox/Documents/Migrating/RectangleConfig.json
+- ~/Workspace: push every git repo, or zip the whole folder (skip node_modules) into Dropbox.
+- ~/Dropbox/Note is already in Dropbox — nothing to do.
+
 # 1. Dropbox first
 Install Dropbox and sign in. Wait until these are synced before anything else:
 - ~/Dropbox/Documents/Migrating  (ssh, aws, zsh_secrets)
@@ -19,11 +35,20 @@ Install Dropbox and sign in. Wait until these are synced before anything else:
 # 3. Restore secrets
 mkdir ~/.ssh
 cp -r ~/Dropbox/Documents/Migrating/ssh/* ~/.ssh
+chmod 700 ~/.ssh && chmod 600 ~/.ssh/* && chmod 644 ~/.ssh/*.pub
 
 mkdir ~/.aws
 cp -r ~/Dropbox/Documents/Migrating/aws/* ~/.aws
 
+mkdir ~/.gnupg
+cp -r ~/Dropbox/Documents/Migrating/gnupg/* ~/.gnupg
+chmod -R go-rwx ~/.gnupg
+
 cp ~/Dropbox/Documents/Migrating/zsh_secrets ~/.zsh_secrets
+
+cp ~/Dropbox/Documents/Migrating/npmrc ~/.npmrc
+
+- Dropbox does not keep Unix file permissions, so the chmod lines matter: ssh refuses keys that other users can read.
 
 # 4. Make symbolic links
 Restore ~/Workspace first (unzip the backup, or clone each repo — dotfiles and alpha are needed for the links below; ts-bedrock-validator is a private repo).
@@ -49,6 +74,9 @@ mkdir -p ~/.claude/projects/-Users-iker-Workspace
 ln -s ~/Workspace/dotfiles/claude/CLAUDE-Alpha.md ~/Workspace/CLAUDE.md
 ln -s ~/Workspace/dotfiles/claude/memory ~/.claude/projects/-Users-iker-Workspace/memory
 - The memory path is derived from the Workspace path; it only works if Workspace is at ~/Workspace.
+
+## Magenta (nvim AI plugin: sandbox rules, skills, scripts)
+ln -s ~/Workspace/dotfiles/magenta ~/.magenta
 
 # 5. 1Password
 brew install --cask 1password-cli

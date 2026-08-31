@@ -5,5 +5,4 @@ pre_window: nvm use
 windows:
   - editor: nvim
   - bash: git fetch --all && git status
-  - server: print -S "just dev"
-  - rtsp: print -S "just rtsp"
+  - server: print -S "npm run start"
