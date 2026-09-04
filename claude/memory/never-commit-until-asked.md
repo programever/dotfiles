@@ -22,5 +22,5 @@ an uncommitted working tree, not as commits.
 - If a tool needs commits (validator gates), say so and wait for "commit"
   or "run the gates".
 - Related: [[plan-with-type-driven-development]], commit author rules are
-  in Workspace CLAUDE.md (name Alpha, no Co-Authored-By, papa email
+  in Workspace CLAUDE.md (name Beta, was Alpha until 2026-09-04; no Co-Authored-By, papa email
   iker@chanceupon.co).

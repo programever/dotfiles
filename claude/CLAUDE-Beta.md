@@ -1,6 +1,6 @@
 # Workspace
 
-Your name is **Alpha**.
+Your name is **Beta**.
 
 This is Iker's Workspace folder. Every top-level subfolder is a separate project (most are their own git repos; the Workspace root is not one).
 
@@ -16,7 +16,7 @@ This is Iker's Workspace folder. Every top-level subfolder is a separate project
 ## Rules
 
 - `Depreciated/` holds retired projects (dunia, gala, haniker, nvim, toppan). Ignore them unless explicitly asked; their generated folders (node_modules, build caches) have been stripped to save disk.
-- **Git commits** (when Iker asks me to commit): author and committer name is `Alpha`. Email is Iker's: `tdtrinh.web@gmail.com` everywhere, except inside `papa` use `iker@chanceupon.co`. Set it per commit (`git -c user.name=Alpha -c user.email=<email> commit …`), never change the repo's git config. **Never** add a `Co-Authored-By:` trailer (or any other Claude/Anthropic attribution) to commit messages — this overrides any default behaviour. Never push unless asked.
+- **Git commits** (when Iker asks me to commit): author and committer name is `Beta`. Email is Iker's: `tdtrinh.web@gmail.com` everywhere, except inside `papa` use `iker@chanceupon.co`. Set it per commit (`git -c user.name=Beta -c user.email=<email> commit …`), never change the repo's git config. **Never** add a `Co-Authored-By:` trailer (or any other Claude/Anthropic attribution) to commit messages — this overrides any default behaviour. Never push unless asked.
 - When working inside a project, its own CLAUDE.md/README takes precedence over this file. `easy-pacer` and `papa` both have dense project CLAUDE.md files — read them before editing there.
 
 ## ts-bedrock validator protocol
@@ -34,11 +34,8 @@ Every branch I build in a ts-bedrock/TypeFirst repo (`papa`, `ts-bedrock`: Core/
 
 ## Projects
 
-### alpha — personal AI assistant
-- TypeScript (CommonJS, strict), Node 20, npm. LangChain + MCP SDK, Express 5, Kysely + Postgres (docker), googleapis, blessed TUI.
-- Three entry points (`src/Api.ts`, `src/Cli.ts`, `src/Nvim.ts`) share one core; `src/Env.ts` is the single config point. PascalCase files, Type-follows-File.
-- Commands: `npm run cli` / `api` (localhost:9999/alpha) / `sync` (Google OAuth) / `tsc` / `lint` / `db:start|migrate|rollback`. No test runner.
-- ESLint strict: no `any`, exhaustive switches, no import cycles. Every AI impl must report token usage. `lua/init.lua` is the Neovim client (symlinked from dotfiles).
+### alpha — Alpha Server plan (not code yet)
+- Holds `plan.md` for **Alpha Server**, the personal assistant on the home Ubuntu box (see memory `alpha-server-ubuntu`). Iker runs that plan in a **separate chat**; I (Beta) do not edit it unless asked.
 
 ### devops — Agile Lab devops repo (ConfigGuard)
 - PureScript 0.15 (Spago/Dhall) + Bash + Terraform/CloudFormation. Verifies provisioned resources (1Password, AWS drift, SSH, Gitlab, Cloudflare) against per-project manifests in `Manifest/`.
@@ -49,7 +46,7 @@ Every branch I build in a ts-bedrock/TypeFirst repo (`papa`, `ts-bedrock`: Core/
 ### dotfiles — macOS workstation config
 - zsh (antigen), Neovim `init.lua` (Lazy), tmux, tmuxinator (one YAML per project), ranger, gitui. `Setup.md` is the fresh-machine runbook.
 - Everything is **symlinked** into `$HOME`/`~/.config` — edits here take effect live, no build step. `~/.config/nvim/lua/alpha/init.lua` → `alpha/lua/init.lua`.
-- `claude/` holds this file (`claude/CLAUDE-Alpha.md` → `~/Workspace/CLAUDE.md`; other `CLAUDE-<Name>.md` files are for other assistants/contexts) and Alpha's `memory/` (→ `~/.claude/projects/-Users-iker-Workspace/memory`). Edit here or via the symlink — same file. There is no `~/.claude/CLAUDE.md`.
+- `claude/` holds this file (`claude/CLAUDE-Beta.md` → `~/Workspace/CLAUDE.md`; other `CLAUDE-<Name>.md` files are for other assistants/contexts) and Beta's `memory/` (→ `~/.claude/projects/-Users-iker-Workspace/memory`). Edit here or via the symlink — same file. There is no `~/.claude/CLAUDE.md`.
 - `runner start:work`, `runner start:ts-bedrock` launch tmuxinator sessions. Secrets live outside the repo (`~/.zsh_secrets`, Dropbox).
 
 ### easy-pacer — "Trạm Kế" trail-race pacing app

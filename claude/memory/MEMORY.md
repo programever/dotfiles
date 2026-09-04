@@ -8,3 +8,4 @@
 - [Never commit until asked](never-commit-until-asked.md) — leave work uncommitted for Iker review; gates wait too
 - [No effectful default params](no-effectful-default-params.md) — env-driven const, not a param tests can pass
 - [Singpass userinfo uses A256GCM](singpass-userinfo-uses-a256gcm.md) — papa: the public doc sample is wrong; verified in staging, do not re-flag
+- [Alpha server (Ubuntu box)](alpha-server-ubuntu.md) — `ssh alpha-server`, Remote Control service in tmux, home is CGNAT
