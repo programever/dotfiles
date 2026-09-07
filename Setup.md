@@ -22,14 +22,14 @@ Install Dropbox and sign in. Wait until these are synced before anything else:
 # 2. Presetup
 - Install Xcode (App Store), then `xcode-select --install`
 - Install brew
-- Install nvm, then the Node versions the projects pin (alpha=20, papa=22, ts-bedrock=24):
+- Install nvm, then the Node versions the projects pin (papa=22, ts-bedrock=24):
   `nvm install 20 && nvm install 22 && nvm install 24 && nvm alias default 22`
 - Install latest rust (rustup), then `rustup component add rust-analyzer`
 - `brew tap hashicorp/tap`
 - `brew install android-platform-tools stylemistake/formulae/runner tmuxinator tmux neovim python3 gh fzf fd bat ripgrep git-delta git-lfs tree-sitter tree-sitter-cli stylua lua-language-server gitui ranger hashicorp/tap/terraform antigen bash coreutils gum jq awscli httpie just gnupg ffmpeg watchman cocoapods fastlane mysql-client@8.4 sqlcmd code2prompt yt-dlp`
-- `brew install --cask font-fira-code-nerd-font ngrok localxpose vlc`
+- `brew install --cask font-fira-code-nerd-font ngrok localxpose vlc tailscale`
 - `npm install -g neovim @fsouza/prettierd typescript typescript-language-server vscode-langservers-extracted elm elm-test elm-format @elm-tooling/elm-language-server`
-- Install Docker Desktop (papa + alpha need it)
+- Install Docker Desktop (papa needs it)
 - Install Claude desktop app
 
 # 3. Restore secrets
@@ -51,12 +51,11 @@ cp ~/Dropbox/Documents/Migrating/npmrc ~/.npmrc
 - Dropbox does not keep Unix file permissions, so the chmod lines matter: ssh refuses keys that other users can read.
 
 # 4. Make symbolic links
-Restore ~/Workspace first (unzip the backup, or clone each repo — dotfiles and alpha are needed for the links below; ts-bedrock-validator is a private repo).
+Restore ~/Workspace first (unzip the backup, or clone each repo — dotfiles and the private `alpha` repo are needed for the links below; ts-bedrock-validator is a private repo).
 
 mkdir ~/Workspace/dotfiles/Note
 ln -s ~/Dropbox/Note/* ~/Workspace/dotfiles/Note
 
-mkdir -p ~/.config/nvim/lua/alpha
 mkdir -p ~/.config/gitui
 ln -s ~/Workspace/dotfiles/.gitconfig ~/.gitconfig
 ln -s ~/Workspace/dotfiles/.zshrc ~/.zshrc
@@ -67,13 +66,13 @@ ln -s ~/Workspace/dotfiles/.gitui-keys.ron ~/.config/gitui/key_bindings.ron
 ln -s ~/Workspace/dotfiles/.gitui-theme.ron ~/.config/gitui/theme.ron
 ln -s ~/Workspace/dotfiles/tmuxinator ~/.config/tmuxinator
 ln -s ~/Workspace/dotfiles/init.lua ~/.config/nvim/init.lua
-ln -s ~/Workspace/alpha/lua/init.lua ~/.config/nvim/lua/alpha/init.lua
 
-## Claude Code (Workspace context + rules, Alpha's memory)
+## Claude Code (Beta's rules + memory, from the private `alpha` repo)
 mkdir -p ~/.claude/projects/-Users-iker-Workspace
-ln -s ~/Workspace/dotfiles/claude/CLAUDE-Alpha.md ~/Workspace/CLAUDE.md
-ln -s ~/Workspace/dotfiles/claude/memory ~/.claude/projects/-Users-iker-Workspace/memory
+ln -s ~/Workspace/alpha/beta/CLAUDE.md ~/Workspace/CLAUDE.md
+ln -s ~/Workspace/alpha/beta/memory ~/.claude/projects/-Users-iker-Workspace/memory
 - The memory path is derived from the Workspace path; it only works if Workspace is at ~/Workspace.
+- Alpha (the Ubuntu box) uses the same repo: `alpha/CLAUDE.md` and `alpha/memory/`. See `~/Workspace/alpha/Setup.md`.
 
 ## Magenta (nvim AI plugin: sandbox rules, skills, scripts)
 ln -s ~/Workspace/dotfiles/magenta ~/.magenta
@@ -105,3 +104,8 @@ Run :Lazy ensure it is OK
 - Preference -> Profile -> Keys -> Keys mapping - Add Shift+Return to Send Hex Code: 0x1B
 - Preference -> Geneal -> Selection -> Applications in terminal may access clipboard
 - Preference -> Profile -> Text -> Font use FiraCode Nerd and Use ligatures -> Font size 14
+
+# 10. Setup Claude
+```
+
+```

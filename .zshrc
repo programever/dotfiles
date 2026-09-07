@@ -55,19 +55,4 @@ if [ -f "$HOME/.zsh_secrets" ]; then
   source "$HOME/.zsh_secrets"
 fi
 
-# Alpha server
-alphaAPI() {
-  # Check if server is already running on port 3000 (for example)
-  if lsof -i :9999 >/dev/null 2>&1; then
-    echo "✅ Alpha API server already running on port 9999."
-  else
-    (
-      echo "🚀 Starting Alpha API server..."
-      cd ~/Workspace/alpha || return
-      nvm use
-      npm run api > /dev/null 2>&1 &
-      echo "✅ Alpha API server already running on port 9999."
-    )
-  fi
-}
-# alphaAPI
+# AI
