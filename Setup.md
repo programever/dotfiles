@@ -71,7 +71,9 @@ ln -s ~/Workspace/dotfiles/init.lua ~/.config/nvim/init.lua
 mkdir -p ~/.claude/projects/-Users-iker-Workspace
 ln -s ~/Workspace/alpha/beta/CLAUDE.md ~/Workspace/CLAUDE.md
 ln -s ~/Workspace/alpha/beta/memory ~/.claude/projects/-Users-iker-Workspace/memory
+ln -s ~/Workspace/alpha/beta ~/.config/beta
 - The memory path is derived from the Workspace path; it only works if Workspace is at ~/Workspace.
+- `~/.config/beta` holds Beta's secret token for SSH calls from alpha (`beta/oauth-token`, git-ignored). Make it with `claude setup-token`; see `~/Workspace/alpha/Setup.md` §9.
 - Alpha (the Ubuntu box) uses the same repo: `alpha/CLAUDE.md` and `alpha/memory/`. See `~/Workspace/alpha/Setup.md`.
 
 ## Magenta (nvim AI plugin: sandbox rules, skills, scripts)
@@ -104,8 +106,3 @@ Run :Lazy ensure it is OK
 - Preference -> Profile -> Keys -> Keys mapping - Add Shift+Return to Send Hex Code: 0x1B
 - Preference -> Geneal -> Selection -> Applications in terminal may access clipboard
 - Preference -> Profile -> Text -> Font use FiraCode Nerd and Use ligatures -> Font size 14
-
-# 10. Setup Claude
-```
-
-```
