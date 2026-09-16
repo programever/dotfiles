@@ -1,0 +1,10 @@
+name: lumimory
+root: ~/Workspace/lumimory/current
+pre_window: nvm use
+
+windows:
+  - editor: nvim
+  - bash: git fetch --all && git status
+  - docker: print -S "pnpm docker && pnpm --filter @repo/api db:migrate"
+  - dev: print -S "pnpm dev"
+  - transcriber: print -S "pnpm transcriber:dev"

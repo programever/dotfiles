@@ -5,4 +5,4 @@ pre_window: nvm use
 windows:
   - editor: nvim
   - bash: git fetch --all
-  - bash: echo
+  - bash: cd ~/Workspace && env -u ANTHROPIC_API_KEY claude remote-control --name Beta
