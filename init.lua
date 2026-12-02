@@ -94,6 +94,38 @@ vim.keymap.set(
 	{ silent = true, noremap = true, desc = "Restart the LSP when it hangs" }
 )
 
+-----------------------------------
+--- Which tools a project uses ----
+-----------------------------------
+
+-- TypeScript 7 ships no tsserver.js; its language server is `tsc --lsp`
+local function uses_native_typescript(bufnr)
+	for dir in vim.fs.parents(vim.api.nvim_buf_get_name(bufnr)) do
+		local package_dir = vim.fs.joinpath(dir, "node_modules", "typescript")
+		if vim.uv.fs_stat(package_dir) then
+			return vim.uv.fs_stat(vim.fs.joinpath(package_dir, "lib", "tsserver.js")) == nil
+		end
+	end
+	return false
+end
+
+local function uses_eslint(bufnr)
+	return vim.fs.root(bufnr, function(name)
+		return name:match("^%.eslintrc") ~= nil or name:match("^eslint%.config%.") ~= nil
+	end) ~= nil
+end
+
+local function uses_oxlint(bufnr)
+	return vim.fs.root(bufnr, { ".oxlintrc.json", ".oxlintrc.jsonc", "oxlint.config.ts" }) ~= nil
+end
+
+local function javascript_formatters(bufnr)
+	if vim.fs.root(bufnr, { ".oxfmtrc.json", ".oxfmtrc.jsonc", "oxfmt.config.ts" }) then
+		return { "oxfmt" }
+	end
+	return { "prettier", "prettierd" }
+end
+
 --------------------
 --- The plugins ----
 --------------------
@@ -171,27 +203,14 @@ require("lazy").setup({
 						{
 							name = "slow",
 							provider = "anthropic",
-							model = "claude-opus-5",
+							model = "claude-opus-5.5",
 							fastModel = "claude-haiku-4-5",
-							thinkingModel = "claude-opus-5",
+							thinkingModel = "claude-opus-5.5",
 							apiKeyEnvVar = "ANTHROPIC_API_KEY",
 							thinking = {
 								enabled = true,
 								displayThinking = true,
 								effort = "high",
-							},
-						},
-						{
-							name = "fast",
-							provider = "anthropic",
-							model = "claude-opus-5",
-							fastModel = "claude-haiku-4-5",
-							thinkingModel = "claude-opus-5",
-							apiKeyEnvVar = "ANTHROPIC_API_KEY",
-							thinking = {
-								enabled = true,
-								displayThinking = false,
-								effort = "low",
 							},
 						},
 					},
@@ -623,10 +642,10 @@ require("lazy").setup({
 			opts = {
 				formatters_by_ft = {
 					lua = { "stylua" },
-					javascript = { "prettier", "prettierd" },
-					javascriptreact = { "prettier", "prettierd" },
-					typescript = { "prettier", "prettierd" },
-					typescriptreact = { "prettier", "prettierd" },
+					javascript = javascript_formatters,
+					javascriptreact = javascript_formatters,
+					typescript = javascript_formatters,
+					typescriptreact = javascript_formatters,
 					purescript = { "purs-tidy" },
 					json = { "prettier", "prettierd" },
 					jsonc = { "prettier", "prettierd" },
@@ -685,20 +704,53 @@ require("lazy").setup({
 					require("cmp_nvim_lsp").default_capabilities()
 				)
 
-				-- TypeScript LSP
+				-- TypeScript LSP, TypeScript 6 and older
 				-- We are using pmizio/typescript-tools.nvim plugin
 				-- which installs itself directly so we don't configure it here
+
+				-- TypeScript LSP, TypeScript 7 and newer
+				-- Uses the project's own node_modules/.bin/tsc
+				local tsc_root_dir = vim.lsp.config.tsc.root_dir
+				vim.lsp.config("tsc", {
+					capabilities = capabilities,
+					root_dir = function(bufnr, on_dir)
+						if uses_native_typescript(bufnr) then
+							tsc_root_dir(bufnr, on_dir)
+						end
+					end,
+					on_attach = function(client, _)
+						-- We use stevearc/conform.nvim
+						client.server_capabilities.documentFormattingProvider = false
+						client.server_capabilities.documentRangeFormattingProvider = false
+					end,
+				})
+				vim.lsp.enable("tsc")
 
 				-- Eslint LSP
 				-- npm i -g vscode-langservers-extracted
 				vim.lsp.config("eslint", {
-					root_dir = function(_, on_dir)
-						-- A hack to workaround the root_dir issue where the plugin cannot detect the root directory correctly
+					root_dir = function(bufnr, on_dir)
+						-- lspconfig's own root_dir misses an ESLint config that sits above a sub-package's lock file
 						-- https://github.com/neovim/nvim-lspconfig/blob/master/lsp/eslint.lua#L89
-						on_dir(vim.fn.getcwd())
+						if uses_eslint(bufnr) then
+							on_dir(vim.fn.getcwd())
+						end
 					end,
 				})
 				vim.lsp.enable("eslint")
+
+				-- Oxlint LSP
+				-- Uses the project's own node_modules/.bin/oxlint
+				local oxlint_root_dir = vim.lsp.config.oxlint.root_dir
+				vim.lsp.config("oxlint", {
+					capabilities = capabilities,
+					root_dir = function(bufnr, on_dir)
+						if uses_oxlint(bufnr) then
+							oxlint_root_dir(bufnr, on_dir)
+						end
+					end,
+				})
+				vim.lsp.enable("oxlint")
 
 				-- Purescript LSP
 				-- npm i -g purescript-language-server purs-tidy
@@ -785,6 +837,11 @@ require("lazy").setup({
 			config = function()
 				require("typescript-tools").setup({
 					capabilities = require("cmp_nvim_lsp").default_capabilities(),
+					root_dir = function(bufnr, on_dir)
+						if not uses_native_typescript(bufnr) then
+							on_dir(require("typescript-tools.utils").get_root_dir(bufnr))
+						end
+					end,
 					on_attach = function(client, _)
 						-- Disable formatting from the language server
 						-- We use stevearc/conform.nvim
