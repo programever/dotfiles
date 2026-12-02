@@ -711,8 +711,31 @@ require("lazy").setup({
 				-- TypeScript LSP, TypeScript 7 and newer
 				-- Uses the project's own node_modules/.bin/tsc
 				local tsc_root_dir = vim.lsp.config.tsc.root_dir
+				local tsc_cmd = vim.lsp.config.tsc.cmd
 				vim.lsp.config("tsc", {
 					capabilities = capabilities,
+					-- TypeScript 7 exits with code 1 even when it was asked to stop, and Neovim warns on every restart
+					cmd = function(dispatchers, config)
+						local asked_to_stop = false
+						local rpc = tsc_cmd(
+							vim.tbl_extend("force", dispatchers, {
+								on_exit = function(code, signal)
+									dispatchers.on_exit((asked_to_stop and code == 1) and 0 or code, signal)
+								end,
+							}),
+							config
+						)
+						local request, terminate = rpc.request, rpc.terminate
+						rpc.request = function(method, ...)
+							asked_to_stop = asked_to_stop or method == "shutdown"
+							return request(method, ...)
+						end
+						rpc.terminate = function()
+							asked_to_stop = true
+							terminate()
+						end
+						return rpc
+					end,
 					root_dir = function(bufnr, on_dir)
 						if uses_native_typescript(bufnr) then
 							tsc_root_dir(bufnr, on_dir)
