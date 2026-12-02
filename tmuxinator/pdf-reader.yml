@@ -1,9 +1,0 @@
-name: pdf-reader
-root: ~/Workspace/lumimory/pdf-reader
-pre_window: nvm use
-
-windows:
-  - nvim: nvim
-  - cli: git status
-  - ollama: print -S "npm run ollama:start"
-  - mlx: print -S "npm run mlx:start"

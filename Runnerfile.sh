@@ -7,7 +7,7 @@ task_default() {
 }
 
 task_start:work() {
-  projects=("alpha" "lumimory")
+  projects=("pdf-parser" "lumimory")
 
   for project in "${projects[@]}"; do
     echo "Starting tmux session for $project..."

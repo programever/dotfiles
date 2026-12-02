@@ -5,6 +5,6 @@ pre_window: nvm use
 windows:
   - editor: nvim
   - bash: git fetch --all && git status
-  - docker: print -S "pnpm docker && pnpm --filter @repo/api db:migrate"
-  - dev: print -S "pnpm dev"
-  - transcriber: print -S "pnpm transcriber:dev"
+  - dev: print -S "(pnpm --filter @repo/api dev & pnpm --filter @repo/extractor dev & pnpm --filter @repo/web dev & pnpm --filter @repo/admin dev & wait)"
+  - gpu: print -S "pnpm production:tunnel:gpu"
+  - chat: print -S "pnpm production:tunnel:chat"
