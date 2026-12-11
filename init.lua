@@ -510,6 +510,18 @@ require("lazy").setup({
 				-- configurations go here
 			},
 			config = function()
+				-- nvim-navic asks the server about the current buffer, not the buffer it was given.
+				-- TypeScript 7 crashes when that current buffer has no file name (an lspsaga window).
+				local navic = require("nvim-navic.lib")
+				local request_symbol = navic.request_symbol
+				navic.request_symbol = function(for_buf, handler, client, file_uri, retry_count)
+					if vim.api.nvim_buf_is_valid(for_buf) then
+						vim.api.nvim_buf_call(for_buf, function()
+							request_symbol(for_buf, handler, client, file_uri, retry_count)
+						end)
+					end
+				end
+
 				---@diagnostic disable-next-line: missing-fields
 				require("barbecue").setup({
 					theme = {},
@@ -737,7 +749,9 @@ require("lazy").setup({
 						return rpc
 					end,
 					root_dir = function(bufnr, on_dir)
-						if uses_native_typescript(bufnr) then
+						-- TypeScript 7 crashes on a document that has no file name, and the crash stops it for every buffer
+						local has_file_name = vim.api.nvim_buf_get_name(bufnr) ~= ""
+						if has_file_name and uses_native_typescript(bufnr) then
 							tsc_root_dir(bufnr, on_dir)
 						end
 					end,
