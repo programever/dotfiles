@@ -206,7 +206,7 @@ require("lazy").setup({
 							model = "claude-opus-5.5",
 							fastModel = "claude-haiku-4-5",
 							thinkingModel = "claude-opus-5.5",
-							apiKeyEnvVar = "ANTHROPIC_API_KEY",
+							apiKeyEnvVar = "MAGENTA_ANTHROPIC_API_KEY",
 							thinking = {
 								enabled = true,
 								displayThinking = true,
