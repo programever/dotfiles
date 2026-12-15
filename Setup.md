@@ -75,13 +75,13 @@ ln -s ~/Workspace/dotfiles/.gitui-theme.ron ~/.config/gitui/theme.ron
 ln -s ~/Workspace/dotfiles/tmuxinator ~/.config/tmuxinator
 ln -s ~/Workspace/dotfiles/init.lua ~/.config/nvim/init.lua
 
-## Claude Code (Beta's rules, memory, settings and skills, from the private `alpha` and `ai-tools` repos)
-Clone both repos first: `alpha` to ~/Workspace/alpha, `ai-tools` to ~/Workspace/ai-tools. Then:
+## Claude Code (Beta's rules, memory, settings and skills, from the private `alpha` repo)
+Clone the `alpha` repo to ~/Workspace/alpha first. Then:
 
 ~/Workspace/alpha/beta/bin/claude-config restore
 ~/Workspace/alpha/beta/bin/claude-config check
 
-- `restore` makes the soft links: ~/Workspace/CLAUDE.md, Beta's memory folders, ~/.config/beta, and one skill link in ~/.claude/skills for each tool in ai-tools.
+- `restore` makes the soft links: ~/Workspace/CLAUDE.md, Beta's memory folders, ~/.config/beta, and one skill link in ~/.claude/skills for each tool in `alpha/beta/tools`.
 - `restore` also copies ~/.claude/settings.json (model, effort, auto-compact size, Remote Control, phone push, plugins) and ~/.claude/scheduled-tasks back from the repo. These two are copies, not links, because Claude Code refuses to save its settings through a link. An old file in the way goes to ~/.claude/backups first.
 - `check` must say `ok` on every line.
 - The memory paths come from the Workspace path. They only work if Workspace is at ~/Workspace.
