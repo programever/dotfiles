@@ -7,6 +7,9 @@ cp -R ~/.aws/ ~/Dropbox/Documents/Migrating/aws
 cp -R ~/.gnupg/ ~/Dropbox/Documents/Migrating/gnupg
 cp ~/.zsh_secrets ~/Dropbox/Documents/Migrating/zsh_secrets
 cp ~/.npmrc ~/Dropbox/Documents/Migrating/npmrc
+cp ~/.config/pushover/keys ~/Dropbox/Documents/Migrating/pushover-keys
+cp ~/.config/opus-fable-review/fable-api-key ~/Dropbox/Documents/Migrating/fable-api-key
+~/Workspace/alpha/beta/bin/claude-config save   # then commit and push the alpha repo
 
 Also:
 - FileZilla: File → Export → Site Manager entries → save as ~/Dropbox/Documents/Migrating/FileZilla.xml
@@ -48,6 +51,11 @@ cp ~/Dropbox/Documents/Migrating/zsh_secrets ~/.zsh_secrets
 
 cp ~/Dropbox/Documents/Migrating/npmrc ~/.npmrc
 
+mkdir -p ~/.config/pushover ~/.config/opus-fable-review
+cp ~/Dropbox/Documents/Migrating/pushover-keys ~/.config/pushover/keys
+cp ~/Dropbox/Documents/Migrating/fable-api-key ~/.config/opus-fable-review/fable-api-key
+chmod 600 ~/.config/pushover/keys ~/.config/opus-fable-review/fable-api-key
+
 - Dropbox does not keep Unix file permissions, so the chmod lines matter: ssh refuses keys that other users can read.
 
 # 4. Make symbolic links
@@ -67,14 +75,20 @@ ln -s ~/Workspace/dotfiles/.gitui-theme.ron ~/.config/gitui/theme.ron
 ln -s ~/Workspace/dotfiles/tmuxinator ~/.config/tmuxinator
 ln -s ~/Workspace/dotfiles/init.lua ~/.config/nvim/init.lua
 
-## Claude Code (Beta's rules + memory, from the private `alpha` repo)
-mkdir -p ~/.claude/projects/-Users-iker-Workspace
-ln -s ~/Workspace/alpha/beta/CLAUDE.md ~/Workspace/CLAUDE.md
-ln -s ~/Workspace/alpha/beta/memory ~/.claude/projects/-Users-iker-Workspace/memory
-ln -s ~/Workspace/alpha/beta ~/.config/beta
-- The memory path is derived from the Workspace path; it only works if Workspace is at ~/Workspace.
-- `~/.config/beta` holds Beta's secret token for SSH calls from alpha (`beta/oauth-token`, git-ignored). Make it with `claude setup-token`; see `~/Workspace/alpha/Setup.md` §9.
-- Alpha (the Ubuntu box) uses the same repo: `alpha/CLAUDE.md` and `alpha/memory/`. See `~/Workspace/alpha/Setup.md`.
+## Claude Code (Beta's rules, memory, settings and skills, from the private `alpha` and `ai-tools` repos)
+Clone both repos first: `alpha` to ~/Workspace/alpha, `ai-tools` to ~/Workspace/ai-tools. Then:
+
+~/Workspace/alpha/beta/bin/claude-config restore
+~/Workspace/alpha/beta/bin/claude-config check
+
+- `restore` makes the soft links: ~/Workspace/CLAUDE.md, Beta's memory folders, ~/.config/beta, and one skill link in ~/.claude/skills for each tool in ai-tools.
+- `restore` also copies ~/.claude/settings.json (model, effort, auto-compact size, Remote Control, phone push, plugins) and ~/.claude/scheduled-tasks back from the repo. These two are copies, not links, because Claude Code refuses to save its settings through a link. An old file in the way goes to ~/.claude/backups first.
+- `check` must say `ok` on every line.
+- The memory paths come from the Workspace path. They only work if Workspace is at ~/Workspace.
+- `~/.config/beta` holds Beta's secret token for SSH calls from alpha (`beta/oauth-token`, not in git). Make a new one with `claude setup-token` and save it in that file.
+- Secret files that are not in any repo. Copy them in step 0 and step 3, or make new ones: `~/.config/pushover/keys` (the Pushover keys), `~/.config/opus-fable-review/fable-api-key` (the API key for Fable reviews).
+- Set by hand in the Claude desktop app (Settings → Code): "Connect new sessions to Remote Control" on, and Opus 5.5 picked in the model menu.
+- Alpha (the Ubuntu box) uses the same repo: `alpha/CLAUDE.md` and `alpha/memory/`.
 
 ## Magenta (nvim AI plugin: sandbox rules, skills, scripts)
 ln -s ~/Workspace/dotfiles/magenta ~/.magenta
